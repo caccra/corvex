@@ -1,2 +1,15 @@
 node_modules/
 package-lock.json
+
+# Dev / test files
+logo_test.html
+plane-hero.html
+dashboard.html
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Env / secrets
+.env
+*.env
