@@ -1,0 +1,122 @@
+{
+  "CVX-2026-001247": {
+    "id": "CVX-2026-001247",
+    "title": "Gold Doré · 42.6 kg",
+    "route": "Mubende Mine Site → Mombasa Port, Kenya",
+    "status": "In Transit",
+    "corridor": "Northern Corridor",
+    "eta": "15 Jun 2026",
+    "steps": [
+      {
+        "state": "done",
+        "label": "Mine-Gate Collection",
+        "detail": "Collected and weighed at Mubende site. Chain of custody initiated. Weigh-bill signed.",
+        "time": "10 Jun 2026 · 07:42 EAT"
+      },
+      {
+        "state": "done",
+        "label": "Documentation Complete",
+        "detail": "DGSM export permit issued. ITSCI tagging complete. Third-party assay report received.",
+        "time": "11 Jun 2026 · 14:15 EAT"
+      },
+      {
+        "state": "done",
+        "label": "Departed Kampala Hub",
+        "detail": "Convoy departed bonded warehouse, Nakasero. Armed escort active. GPS tracking live.",
+        "time": "12 Jun 2026 · 06:00 EAT"
+      },
+      {
+        "state": "active",
+        "label": "In Transit — Nairobi",
+        "detail": "Convoy crossed Malaba border 08:20 EAT. Currently near Nairobi, Kenya. Next GPS update in 30 minutes.",
+        "time": "13 Jun 2026 · 09:30 EAT"
+      },
+      {
+        "state": "pending",
+        "label": "Arrived at Mombasa Port",
+        "detail": "Pending — Port agent notified. Expected arrival 15 Jun 2026.",
+        "time": "—"
+      }
+    ]
+  },
+  "CVX-2026-001198": {
+    "id": "CVX-2026-001198",
+    "title": "Cassiterite Concentrate · 18.4 MT",
+    "route": "Busia Processing Site → Dar es Salaam Port, Tanzania",
+    "status": "Delivered",
+    "corridor": "Central Corridor",
+    "eta": "Delivered 09 Jun 2026",
+    "steps": [
+      {
+        "state": "done",
+        "label": "Mine-Gate Collection",
+        "detail": "Collected from Busia aggregation point. Official weigh-bill signed. Sealed under URA supervision.",
+        "time": "02 Jun 2026 · 08:10 EAT"
+      },
+      {
+        "state": "done",
+        "label": "Documentation Complete",
+        "detail": "Full export documentation package prepared. DGSM permit, ITSCI tagging, and royalty clearance complete.",
+        "time": "04 Jun 2026 · 11:45 EAT"
+      },
+      {
+        "state": "done",
+        "label": "Departed Kampala Hub",
+        "detail": "Central Corridor convoy departed. TAZARA rail segment pre-booked at Dar.",
+        "time": "05 Jun 2026 · 05:30 EAT"
+      },
+      {
+        "state": "done",
+        "label": "In Transit — Dodoma",
+        "detail": "Convoy crossed into Tanzania at Mutukula border. Reached Dodoma transit point on schedule.",
+        "time": "07 Jun 2026 · 16:20 EAT"
+      },
+      {
+        "state": "done",
+        "label": "Delivered to Port",
+        "detail": "Vessel loading complete. Bill of lading issued. Full document pack sent to buyer. Consignment closed.",
+        "time": "09 Jun 2026 · 10:05 EAT"
+      }
+    ]
+  },
+  "CVX-2026-001312": {
+    "id": "CVX-2026-001312",
+    "title": "Gold Bars · 8.2 kg",
+    "route": "Kasese Site → Entebbe International → Dubai",
+    "status": "Documentation in Progress",
+    "corridor": "Air Freight Route",
+    "eta": "14 Jun 2026",
+    "steps": [
+      {
+        "state": "done",
+        "label": "Mine-Gate Collection",
+        "detail": "Collected from Kasese site. Armoured vehicle transfer to Kampala bonded warehouse completed.",
+        "time": "11 Jun 2026 · 10:00 EAT"
+      },
+      {
+        "state": "active",
+        "label": "Documentation in Progress",
+        "detail": "KP certificate application submitted to DGSM. Export permit processing. Estimated completion 13 Jun.",
+        "time": "In Progress"
+      },
+      {
+        "state": "pending",
+        "label": "Transfer to Entebbe",
+        "detail": "Pending — armoured ground transfer to airside, Entebbe International.",
+        "time": "—"
+      },
+      {
+        "state": "pending",
+        "label": "Air Freight Departed",
+        "detail": "Pending — cargo agent at Entebbe to confirm flight booking.",
+        "time": "—"
+      },
+      {
+        "state": "pending",
+        "label": "Delivered to Refinery",
+        "detail": "Pending — Gulf Refinery, Dubai. Armoured collection from DXB cargo terminal.",
+        "time": "—"
+      }
+    ]
+  }
+}

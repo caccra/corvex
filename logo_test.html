@@ -1,0 +1,89 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+<style>
+  body {
+    background: #081325;
+    display: grid;
+    place-items: center;
+    min-height: 100vh;
+    margin: 0;
+    font-family: sans-serif;
+    color: #fff;
+  }
+  .container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+  svg {
+    width: 250px;
+    height: 250px;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <h2>Corvex Logistics SVG Logo Draft</h2>
+  <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <!-- Metallic Gold Gradient -->
+      <linearGradient id="gold-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#FFE89C"/>
+        <stop offset="30%" stop-color="#D4AF37"/>
+        <stop offset="70%" stop-color="#B4912A"/>
+        <stop offset="100%" stop-color="#846513"/>
+      </linearGradient>
+      <!-- Metallic Silver Gradient -->
+      <linearGradient id="silver-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#FFFFFF"/>
+        <stop offset="30%" stop-color="#C0C0C0"/>
+        <stop offset="70%" stop-color="#8A8A8A"/>
+        <stop offset="100%" stop-color="#555555"/>
+      </linearGradient>
+      
+      <!-- Drop shadow for 3D effect -->
+      <filter id="shadow" x="-10%" y="-10%" width="130%" height="130%">
+        <feDropShadow dx="1" dy="2" stdDeviation="1.5" flood-color="#000" flood-opacity="0.6"/>
+      </filter>
+    </defs>
+
+    <!-- 1. Background mountains (Silver) -->
+    <!-- Center of circle is (50, 50), radius is ~38. Mountains are inside the lower half of the circle -->
+    <path d="M 22 55 L 34 42 L 44 50 L 58 35 L 68 48 L 78 58" 
+          fill="none" stroke="url(#silver-grad)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.45" />
+    <path d="M 28 58 L 38 48 L 48 55 L 62 40 L 74 60" 
+          fill="none" stroke="url(#silver-grad)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.3" />
+
+    <!-- 2. Winding Road/River at the bottom -->
+    <path d="M 32 72 Q 45 68 50 78 Q 55 88 68 80" 
+          fill="none" stroke="url(#gold-grad)" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
+    <path d="M 35 75 Q 46 72 50 82 Q 54 92 65 84" 
+          fill="none" stroke="url(#silver-grad)" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/>
+
+    <!-- 3. The Outer C-Circle with Arrow -->
+    <!-- We draw the C-arc starting from top-right, going counter-clockwise around, and ending in the arrow at top-right. -->
+    <!-- Arc center (50, 50), radius 38. From angle 50 deg to 310 deg. -->
+    <path d="M 74.4 20.9 A 38 38 0 1 0 78.3 60.5" 
+          fill="none" stroke="url(#gold-grad)" stroke-width="5" stroke-linecap="round" filter="url(#shadow)"/>
+    
+    <!-- 4. Arrow head at top-right of C-Circle -->
+    <!-- The arrow points up-right (45 degrees) -->
+    <path d="M 72 16 L 86 16 L 86 30 L 80 24 L 72 16 Z" 
+          fill="url(#gold-grad)" filter="url(#shadow)"/>
+
+    <!-- 5. The X Shape -->
+    <!-- Gold stroke: Bottom-left to Top-right -->
+    <line x1="28" y1="72" x2="72" y2="28" 
+          stroke="url(#gold-grad)" stroke-width="6" stroke-linecap="square" filter="url(#shadow)"/>
+    <!-- Silver stroke: Top-left to Bottom-right. Split it to pass under/behind the gold stroke -->
+    <line x1="28" y1="28" x2="45" y2="45" 
+          stroke="url(#silver-grad)" stroke-width="6" stroke-linecap="square" filter="url(#shadow)"/>
+    <line x1="55" y1="55" x2="72" y2="72" 
+          stroke="url(#silver-grad)" stroke-width="6" stroke-linecap="square" filter="url(#shadow)"/>
+  </svg>
+</div>
+
+</body>
+</html>

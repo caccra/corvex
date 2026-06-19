@@ -1,0 +1,69 @@
+Options -Indexes
+RewriteEngine On
+
+# ── Force HTTPS ──────────────────────────────────────────────
+RewriteCond %{HTTPS} off
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+# ── Force non-www (matches canonical URLs) ───────────────────
+RewriteCond %{HTTP_HOST} ^www\.corvexlogistic\.com [NC]
+RewriteRule ^ https://corvexlogistic.com%{REQUEST_URI} [R=301,L]
+
+# ── Serve real files and directories as-is ───────────────────
+# (images, style.css, robots.txt, sitemap.xml, etc.)
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# ── Clean URL → HTML file rewrites ───────────────────────────
+RewriteRule ^about/?$      /about.html      [L]
+RewriteRule ^services/?$   /services.html   [L]
+RewriteRule ^minerals/?$   /minerals.html   [L]
+RewriteRule ^process/?$    /process.html    [L]
+RewriteRule ^tracking/?$   /tracking.html   [L]
+RewriteRule ^contact/?$    /contact.html    [L]
+RewriteRule ^insurance/?$   /insurance.html   [L]
+RewriteRule ^compliance/?$  /compliance.html  [L]
+RewriteRule ^invest/?$     /invest.html     [L]
+RewriteRule ^buy-gold/?$   /buy-gold.html   [L]
+RewriteRule ^dashboard/?$  /dashboard.html  [L]
+RewriteRule ^404/?$        /404.html        [L]
+
+# ── Block direct access to data directory ────────────────────
+RewriteRule ^data(/.*)?$ - [F,L]
+
+# ── Block direct access to PHP handler (only POST from form) ──
+RewriteCond %{REQUEST_METHOD} !POST
+RewriteRule ^contact\.php$ - [F,L]
+
+# ── Custom 404 ───────────────────────────────────────────────
+ErrorDocument 404 /404.html
+
+# ── Compression (gzip) ───────────────────────────────────────
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript application/json application/ld+json image/svg+xml
+</IfModule>
+
+# ── Browser caching ──────────────────────────────────────────
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/html                  "access plus 1 hour"
+  ExpiresByType text/css                   "access plus 1 month"
+  ExpiresByType application/javascript     "access plus 1 month"
+  ExpiresByType image/png                  "access plus 6 months"
+  ExpiresByType image/jpeg                 "access plus 6 months"
+  ExpiresByType image/webp                 "access plus 6 months"
+  ExpiresByType image/svg+xml              "access plus 6 months"
+  ExpiresByType application/json           "access plus 1 day"
+  ExpiresByType text/xml                   "access plus 1 day"
+</IfModule>
+
+# ── Security headers ─────────────────────────────────────────
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+  Header always set Content-Security-Policy "default-src 'self'; font-src 'self' https://fonts.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data:; script-src 'self' 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'"
+</IfModule>
